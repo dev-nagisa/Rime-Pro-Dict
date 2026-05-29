@@ -13,7 +13,7 @@
             <section class="help-grid">
                 <article class="card">
                     <h2>1. 先在生成页选对目标方案</h2>
-                    <p>常见预设内置了 `luna_pinyin`、`squirrel`、`weasel`。如果你使用自定义方案，请填写真实的 schema id。</p>
+                    <p>常见预设内置了 `luna_pinyin`、`double_pinyin_flypy`、`double_pinyin_mspy`。如果你使用自定义方案，请填写真实的 schema id。</p>
                 </article>
 
                 <article class="card">
@@ -51,7 +51,7 @@
                     </div>
                     <div>
                         <h3>主编码策略</h3>
-                        <p>主码默认使用无调全拼，更符合常见拼音方案；多重匹配会额外生成简拼与首字母编码。</p>
+                        <p>主码默认使用无调全拼。简拼和首字母不是直接写进词典，而是通过 `custom.yaml` 里的拼写规则启用，这样更符合 Rime 的真实工作方式。</p>
                     </div>
                     <div>
                         <h3>英文与混合词</h3>

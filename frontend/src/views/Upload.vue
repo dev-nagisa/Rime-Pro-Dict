@@ -81,9 +81,10 @@
                             这个选项决定工具帮你生成哪个导入补丁文件。大多数人只要按自己电脑系统选择，不需要理解技术名词。
                         </p>
                         <ul class="schema-help-list">
-                            <li><strong>Windows 用户：</strong>一般选“小狼毫方案”</li>
-                            <li><strong>macOS 用户：</strong>一般选“鼠须管方案”</li>
                             <li><strong>已经在用朙月拼音：</strong>选“朙月拼音”</li>
+                            <li><strong>已经在用小鹤双拼：</strong>选“小鹤双拼”</li>
+                            <li><strong>已经在用微软双拼：</strong>选“微软双拼”</li>
+                            <li><strong>只知道自己装的是鼠须管或小狼毫：</strong>先看输入法菜单里的方案名，再选同名 schema</li>
                             <li><strong>你已经有别人帮你配好的方案名：</strong>选“自定义方案”，再填对方给你的 schema id</li>
                         </ul>
                         <p class="schema-help-note">
@@ -91,6 +92,7 @@
                             <span v-if="activeSchemaOption.schemaId">（补丁文件会生成成 {{ activeSchemaOption.schemaId }}.custom.yaml）</span>
                         </p>
                         <p class="schema-help-note">{{ activeSchemaOption.description }}</p>
+                        <p class="schema-help-note">简拼说明：首字母和声母简拼是否可用，取决于目标方案的拼写规则。这个工具现在会把简拼规则写进补丁文件，不再错误地把简拼当成主词典编码。</p>
                     </div>
 
                     <el-form-item v-if="generateOptions.schemaPreset === 'custom'" label="自定义 schema id">
@@ -143,7 +145,7 @@
                                 <el-form-item label="生成权重">
                                     <el-switch v-model="generateOptions.addWeight" />
                                 </el-form-item>
-                                <el-form-item label="多重匹配">
+                                <el-form-item label="简拼支持">
                                     <el-switch v-model="generateOptions.multiMatch" />
                                 </el-form-item>
                             </div>
@@ -225,7 +227,7 @@
                         <div class="preview-table">
                             <div class="preview-head">
                                 <span>词条预览</span>
-                                <small>主码默认采用无调全拼</small>
+                                <small>主码默认采用无调全拼，简拼由补丁规则负责</small>
                             </div>
                             <div class="preview-row preview-row-head">
                                 <span>词汇</span>

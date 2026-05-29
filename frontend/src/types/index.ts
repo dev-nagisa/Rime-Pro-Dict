@@ -11,7 +11,7 @@ export interface ParseOptions {
 export type GenerateSortStrategy = 'weight' | 'original' | 'pinyin';
 
 // 目标方案预设。
-export type SchemaPreset = 'luna_pinyin' | 'squirrel' | 'weasel' | 'custom';
+export type SchemaPreset = 'luna_pinyin' | 'double_pinyin_flypy' | 'double_pinyin_mspy' | 'custom';
 
 // 词典生成选项。
 export interface GenerateOptions {

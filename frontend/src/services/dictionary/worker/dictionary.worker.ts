@@ -46,25 +46,6 @@ const toTonePinyin = (value: string): string =>
         .filter(Boolean)
         .join(' ');
 
-// 生成声母缩写。
-const getInitialAbbreviation = (code: string): string =>
-    code
-        .split(/\s+/)
-        .map(part => {
-            const matched = part.match(/^(zh|ch|sh|b|p|m|f|d|t|n|l|g|k|h|j|q|x|r|z|c|s|y|w)/);
-            return matched?.[0] ?? part.charAt(0);
-        })
-        .filter(Boolean)
-        .join(' ');
-
-// 生成首字母缩写。
-const getInitialLetters = (code: string): string =>
-    code
-        .split(/\s+/)
-        .map(part => part.charAt(0))
-        .filter(Boolean)
-        .join('');
-
 // 读取源文件里的原始词列表。
 const parseSourceWords = (buffer: ArrayBuffer, fileName: string, parseOptions: ParseOptions): string[] => {
     const lowerName = fileName.toLowerCase();
@@ -109,14 +90,7 @@ const normalizeWords = (input: string[], parseOptions: ParseOptions): Normalized
 const buildCodes = (word: string, generateOptions: GenerateOptions): string[] => {
     if (hasChinese(word)) {
         const mainCode = stripTone(word);
-        const variants = [mainCode];
-
-        if (generateOptions.multiMatch) {
-            variants.push(getInitialAbbreviation(mainCode));
-            variants.push(getInitialLetters(mainCode));
-        }
-
-        return Array.from(new Set(variants.filter(Boolean)));
+        return mainCode ? [mainCode] : [];
     }
 
     const normalizedWord = word.trim();
@@ -214,15 +188,47 @@ const buildYamlContent = (tableName: string, lines: DictionaryLine[], sortStrate
     return `${header}${body}\n`;
 };
 
-// 生成 schema 补丁文件。
-const buildPatchContent = (schemaId: string, tableName: string): string => {
+// 生成简拼补丁规则，让全拼方案在不改词典编码的情况下支持首字母和声母简拼。
+const buildAbbreviationRules = (): string[] => {
     return [
+        '    - abbrev/^([a-z]).+$/$1/',
+        '    - abbrev/^([zcs]h).+$/$1/',
+        '    - abbrev/^([a-z]).* ([a-z]).+$/$1$2/',
+        '    - abbrev/^([zcs]h).* ([a-z]).+$/$1$2/',
+        '    - abbrev/^([a-z]).* ([zcs]h).+$/$1$2/',
+        '    - abbrev/^([zcs]h).* ([zcs]h).+$/$1$2/',
+        '    - abbrev/^([a-z]).* ([a-z]).* ([a-z]).+$/$1$2$3/',
+        '    - abbrev/^([zcs]h).* ([a-z]).* ([a-z]).+$/$1$2$3/',
+        '    - abbrev/^([a-z]).* ([zcs]h).* ([a-z]).+$/$1$2$3/',
+        '    - abbrev/^([a-z]).* ([a-z]).* ([zcs]h).+$/$1$2$3/',
+        '    - abbrev/^([zcs]h).* ([zcs]h).* ([a-z]).+$/$1$2$3/',
+        '    - abbrev/^([zcs]h).* ([a-z]).* ([zcs]h).+$/$1$2$3/',
+        '    - abbrev/^([a-z]).* ([zcs]h).* ([zcs]h).+$/$1$2$3/',
+        '    - abbrev/^([zcs]h).* ([zcs]h).* ([zcs]h).+$/$1$2$3/',
+        '    - abbrev/^([a-z]).* ([a-z]).* ([a-z]).* ([a-z]).+$/$1$2$3$4/',
+        '    - abbrev/^([zcs]h).* ([a-z]).* ([a-z]).* ([a-z]).+$/$1$2$3$4/',
+        '    - abbrev/^([a-z]).* ([zcs]h).* ([a-z]).* ([a-z]).+$/$1$2$3$4/',
+        '    - abbrev/^([a-z]).* ([a-z]).* ([zcs]h).* ([a-z]).+$/$1$2$3$4/',
+        '    - abbrev/^([a-z]).* ([a-z]).* ([a-z]).* ([zcs]h).+$/$1$2$3$4/',
+    ];
+};
+
+// 生成 schema 补丁文件。
+const buildPatchContent = (schemaId: string, tableName: string, multiMatch: boolean): string => {
+    const lines = [
         `# ${schemaId}.custom.yaml`,
         'patch:',
         `  "translator/dictionary": ${tableName}`,
         '  "translator/enable_user_dict": true',
-        '',
-    ].join('\n');
+    ];
+
+    if (multiMatch) {
+        lines.push('  "speller/algebra/+":');
+        lines.push(...buildAbbreviationRules());
+    }
+
+    lines.push('');
+    return lines.join('\n');
 };
 
 // 生成安装说明。
@@ -269,7 +275,7 @@ ${preview}
 ## 说明
 
 - 主编码默认使用无调全拼，更符合常见 Rime 拼音方案。
-- 多重匹配会额外写入简拼与首字母编码。
+- 如果你打开了多重匹配，工具会在 \`${schemaId}.custom.yaml\` 里追加简拼规则，而不是把简拼直接写进词典编码。
 - 所有处理都在浏览器内完成，没有上传到服务器。
 `;
 };
@@ -362,7 +368,7 @@ const buildDictionaryResult = (payload: WorkerBuildPayload): BuildDictionaryResu
     };
 
     const yamlContent = buildYamlContent(tableName, lines, payload.generateOptions.sortStrategy);
-    const patchContent = buildPatchContent(schemaId, tableName);
+    const patchContent = buildPatchContent(schemaId, tableName, payload.generateOptions.multiMatch);
     const readmeContent = buildReadmeContent(
         payload.generateOptions.dictionaryName,
         tableName,
