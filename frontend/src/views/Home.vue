@@ -4,7 +4,7 @@
             <div class="container hero-grid">
                 <div class="hero-copy">
                     <p class="eyebrow">给专业人员准备的词库工具</p>
-                    <h1>把你的专业词表，变成能直接用的输入法词库</h1>
+                    <h1>把你的专业词表<br>变成能直接用的输入法词库</h1>
                     <p class="lead">
                         如果你是医生、老师、研究人员，或者经常要输入固定专业词语，这个工具可以帮你把已有词表整理成
                         Rime 输入法词库。整个过程都在浏览器里完成，不需要把文件传到服务器。
@@ -269,7 +269,6 @@ onMounted(() => {
 .hero-copy h1 {
     font-size: 40px;
     line-height: 1.15;
-    max-width: 12ch;
     margin-bottom: 16px;
     color: var(--ink-strong);
 }
