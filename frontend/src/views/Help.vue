@@ -1,0 +1,137 @@
+<template>
+    <div class="help-page">
+        <div class="container help-layout">
+            <section class="card intro-card">
+                <p class="eyebrow">Install Guide</p>
+                <h1>如何把生成结果真正接入 Rime</h1>
+                <p>
+                    这个工具生成的是本地可下载的 Rime 词典套件。默认产物包含主词典、目标方案补丁、说明文件与
+                    metadata，不依赖后端服务。
+                </p>
+            </section>
+
+            <section class="help-grid">
+                <article class="card">
+                    <h2>1. 先在生成页选对目标方案</h2>
+                    <p>常见预设内置了 `luna_pinyin`、`squirrel`、`weasel`。如果你使用自定义方案，请填写真实的 schema id。</p>
+                </article>
+
+                <article class="card">
+                    <h2>2. 下载 ZIP 套件最稳妥</h2>
+                    <p>ZIP 中固定包含：</p>
+                    <ul>
+                        <li>`*.dict.yaml` 主词典</li>
+                        <li>`&lt;schema_id&gt;.custom.yaml` 方案补丁</li>
+                        <li>`README.md` 安装说明</li>
+                        <li>`metadata.json` 生成元数据</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <h2>3. 复制到 Rime 用户目录</h2>
+                    <ul>
+                        <li>macOS 鼠须管：`~/Library/Rime/`</li>
+                        <li>Windows 小狼毫：`%APPDATA%\\Rime\\`</li>
+                        <li>Linux：`~/.local/share/fcitx5/rime/` 或 `~/.config/ibus/rime/`</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <h2>4. 如果已有同名 custom 文件</h2>
+                    <p>不要直接覆盖。请把生成的补丁内容合并到现有 `&lt;schema_id&gt;.custom.yaml` 后再重新部署。</p>
+                </article>
+            </section>
+
+            <section class="card detail-card">
+                <h2>Rime 兼容性说明</h2>
+                <div class="detail-grid">
+                    <div>
+                        <h3>词典头部</h3>
+                        <p>生成的 `sort` 只写合法值 `by_weight` 或 `original`，不会再输出无效配置。</p>
+                    </div>
+                    <div>
+                        <h3>主编码策略</h3>
+                        <p>主码默认使用无调全拼，更符合常见拼音方案；多重匹配会额外生成简拼与首字母编码。</p>
+                    </div>
+                    <div>
+                        <h3>英文与混合词</h3>
+                        <p>所有词条都统一写成 `text&lt;TAB&gt;code&lt;TAB&gt;weight` 三列格式，避免旧逻辑中的不合法两列行。</p>
+                    </div>
+                    <div>
+                        <h3>GitHub Pages</h3>
+                        <p>前端使用 hash 路由并支持 `base` 配置，可直接发布为静态站点。</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</template>
+
+<script setup lang="ts">
+// 静态帮助页无需额外逻辑。
+</script>
+
+<style scoped>
+.help-page {
+    padding: 28px 0 56px;
+}
+
+.help-layout {
+    display: grid;
+    gap: 20px;
+}
+
+.eyebrow {
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+}
+
+.intro-card p:last-child {
+    color: var(--ink-soft);
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+.help-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.help-grid h2,
+.detail-card h2 {
+    margin-bottom: 12px;
+}
+
+.help-grid p,
+.help-grid li,
+.detail-card p {
+    color: var(--ink-soft);
+    line-height: 1.8;
+}
+
+.help-grid ul {
+    padding-left: 20px;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.detail-grid h3 {
+    margin-bottom: 8px;
+}
+
+@media (max-width: 860px) {
+    .help-grid,
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>

@@ -1,0 +1,31 @@
+{
+    "name": "rime-pro-dict",
+    "version": "1.0.0",
+    "description": "A professional Chinese dictionary generator for Rime input method",
+    "private": true,
+    "scripts": {
+        "dev": "pnpm --filter rime-pro-dict-frontend dev",
+        "dev:frontend": "pnpm --filter frontend dev",
+        "build": "pnpm --filter rime-pro-dict-frontend build",
+        "build:frontend": "pnpm --filter frontend build",
+        "preview": "pnpm --filter rime-pro-dict-frontend preview",
+        "lint": "pnpm --filter rime-pro-dict-frontend lint",
+        "type-check": "pnpm --filter rime-pro-dict-frontend type-check",
+        "clean": "rm -rf node_modules frontend/node_modules backend/node_modules frontend/dist backend/dist",
+        "clean:deps": "pnpm store prune && pnpm clean"
+    },
+    "keywords": [
+        "rime",
+        "input-method",
+        "chinese-dictionary",
+        "pinyin",
+        "IME"
+    ],
+    "author": "",
+    "license": "MIT",
+    "packageManager": "pnpm@10.20.0",
+    "engines": {
+        "node": ">=20.0.0",
+        "pnpm": ">=10.0.0"
+    }
+}
