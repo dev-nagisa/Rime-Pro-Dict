@@ -13,7 +13,7 @@
             <section class="help-grid">
                 <article class="card">
                     <h2>1. 先在生成页选对目标方案</h2>
-                    <p>常见预设内置了 `luna_pinyin`、`double_pinyin_flypy`、`double_pinyin_mspy`。如果你使用自定义方案，请填写真实的 schema id。</p>
+                    <p>常见预设已经内置了官方常用方案，例如 `luna_pinyin`、`luna_pinyin_simp`、`luna_pinyin_fluency`、`double_pinyin_flypy`、`double_pinyin_mspy`。如果你使用自定义方案，再手动填写真实的 schema id。</p>
                 </article>
 
                 <article class="card">
@@ -58,8 +58,8 @@
                         <p>所有词条都统一写成 `text&lt;TAB&gt;code&lt;TAB&gt;weight` 三列格式，避免旧逻辑中的不合法两列行。</p>
                     </div>
                     <div>
-                        <h3>GitHub Pages</h3>
-                        <p>前端使用 hash 路由并支持 `base` 配置，可直接发布为静态站点。</p>
+                        <h3>静态部署</h3>
+                        <p>前端使用 hash 路由并支持 `base` 配置，可直接发布到 GitHub Pages 或腾讯云 EdgeOne Pages。</p>
                     </div>
                 </div>
             </section>

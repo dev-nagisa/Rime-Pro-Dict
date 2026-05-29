@@ -81,10 +81,10 @@
                             这个选项决定工具帮你生成哪个导入补丁文件。大多数人只要按自己电脑系统选择，不需要理解技术名词。
                         </p>
                         <ul class="schema-help-list">
-                            <li><strong>已经在用朙月拼音：</strong>选“朙月拼音”</li>
-                            <li><strong>已经在用小鹤双拼：</strong>选“小鹤双拼”</li>
-                            <li><strong>已经在用微软双拼：</strong>选“微软双拼”</li>
-                            <li><strong>只知道自己装的是鼠须管或小狼毫：</strong>先看输入法菜单里的方案名，再选同名 schema</li>
+                            <li><strong>刚从官网装好，想直接用全拼：</strong>优先试“朙月拼音”或“朙月拼音（简化字）”</li>
+                            <li><strong>想打整句更顺一些：</strong>可以试“语句流输入”</li>
+                            <li><strong>已经在用双拼：</strong>从“小鹤双拼、微软双拼、自然码双拼、智能 ABC 双拼”里选同名方案</li>
+                            <li><strong>只知道自己装的是鼠须管或小狼毫：</strong>鼠须管、小狼毫是程序名，不是方案名；现在下拉框里已经内置了几种官方常见方案，可以直接选</li>
                             <li><strong>你已经有别人帮你配好的方案名：</strong>选“自定义方案”，再填对方给你的 schema id</li>
                         </ul>
                         <p class="schema-help-note">
