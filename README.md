@@ -23,11 +23,6 @@
 - Web Worker
 - `xlsx`、`pinyin-pro`、`jszip`
 
-### 历史实现
-
-- 仓库中保留 `backend/` 目录作为历史参考
-- 当前产品主路径不再依赖 Express API 或运行时服务端
-
 ## 开发
 
 ### 环境要求
@@ -92,6 +87,19 @@ pnpm clean
 - 所有词条统一输出为 `text<TAB>code<TAB>weight`
 - 如果你已有同名 `<schema_id>.custom.yaml`，请先合并补丁内容再重新部署
 
+## 内置示例词表
+
+现在仓库内已经提供几组可以直接载入的示例词表：
+
+- 临床常用医学词表
+- 心内科高频词表
+- 影像科报告词表
+- 药学与处方词表
+- 人工智能专业词表
+- 法律文书高频词表
+
+在“生成词典”页面点击对应示例即可直接试用，不需要先准备自己的源文件。
+
 ## GitHub Pages
 
 仓库内已提供 GitHub Actions Pages 部署工作流。默认 `base` 为：
@@ -111,8 +119,7 @@ rime-pro-dict/
 │   ├── src/views/
 │   ├── src/router/
 │   └── src/types/
-├── backend/                  # 历史服务端实现，仅供参考
-├── docs/                     # 示例文档
+├── docs/                     # 内置示例词表
 └── .github/workflows/        # Pages 部署工作流
 ```
 

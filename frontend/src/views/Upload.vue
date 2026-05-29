@@ -3,14 +3,35 @@
         <div class="container upload-layout">
             <section class="builder card">
                 <div class="section-heading">
-                    <p class="eyebrow">Local Builder</p>
-                    <h1>浏览器本地生成 Rime 词典</h1>
+                    <p class="eyebrow">本地生成，不上传文件</p>
+                    <h1>生成你的专用输入法词库</h1>
                     <p>
-                        文件不会上传到服务器。生成完成后，你可以立即下载词典主文件或完整 ZIP，并自动写入本地历史。
+                        这里适合放医生常用术语、药品名、疾病名、检查项目等词表。看不懂复杂设置时，保持默认即可。
                     </p>
                 </div>
 
                 <el-form label-position="top" class="builder-form">
+                    <div class="card soft-card example-card">
+                        <div class="example-head">
+                            <div>
+                                <h2>先试用现成示例也可以</h2>
+                                <p>如果你手边还没有准备好词表，可以直接载入下面的专业示例文件。</p>
+                            </div>
+                        </div>
+                        <div class="example-grid">
+                            <button
+                                v-for="example in EXAMPLE_SOURCES"
+                                :key="example.id"
+                                type="button"
+                                class="example-item"
+                                @click="loadExampleSource(example.id)"
+                            >
+                                <strong>{{ example.title }}</strong>
+                                <span>{{ example.description }}</span>
+                            </button>
+                        </div>
+                    </div>
+
                     <el-form-item label="1. 选择源文件">
                         <el-upload
                             class="upload-dragger"
@@ -123,7 +144,7 @@
             <section class="result-panel">
                 <div class="card result-card">
                     <div class="section-heading compact">
-                        <p class="eyebrow">Result Snapshot</p>
+                        <p class="eyebrow">生成结果</p>
                         <h2>生成结果</h2>
                     </div>
 
@@ -162,15 +183,15 @@
                         <div class="file-list">
                             <div class="file-item">
                                 <span>{{ result.files.yamlFileName }}</span>
-                                <em>主词典文件</em>
+                                <em>输入法主词库</em>
                             </div>
                             <div class="file-item">
                                 <span>{{ result.files.patchFileName }}</span>
-                                <em>方案补丁</em>
+                                <em>导入补丁文件</em>
                             </div>
                             <div class="file-item">
                                 <span>{{ result.files.metadataFileName }}</span>
-                                <em>元数据</em>
+                                <em>生成记录</em>
                             </div>
                             <div class="file-item">
                                 <span>{{ result.files.readmeFileName }}</span>
@@ -222,6 +243,7 @@ import {
     saveDictionaryHistory,
 } from '@/services/dictionary';
 import { formatFileSize } from '@/utils/file';
+import { EXAMPLE_SOURCES } from '@/utils/examples';
 import { getSchemaIdByPreset, SCHEMA_PRESETS } from '@/utils/schema';
 
 const sourceFile = ref<File | null>(null);
@@ -265,6 +287,26 @@ const handleFileChange = (uploadFile: { raw?: File; name: string }): void => {
     result.value = null;
     if (!generateOptions.value.dictionaryName) {
         generateOptions.value.dictionaryName = file.name.replace(/\.[^/.]+$/, '');
+    }
+};
+
+// 载入内置示例词表，便于直接试用。
+const loadExampleSource = async (exampleId: string): Promise<void> => {
+    const example = EXAMPLE_SOURCES.find(item => item.id === exampleId);
+    if (!example) {
+        return;
+    }
+
+    try {
+        const response = await fetch(example.path);
+        const content = await response.text();
+        sourceFile.value = new File([content], example.fileName, { type: 'text/plain' });
+        result.value = null;
+        generateOptions.value.dictionaryName = example.suggestedDictionaryName;
+        ElMessage.success(`已载入示例：${example.title}`);
+    } catch (error) {
+        console.error('载入示例词表失败:', error);
+        ElMessage.error('载入示例词表失败，请稍后重试');
     }
 };
 
@@ -361,13 +403,13 @@ const downloadBundleNow = async (): Promise<void> => {
 
 <style scoped>
 .upload-page {
-    padding: 28px 0 56px;
+    padding: 20px 0 40px;
 }
 
 .upload-layout {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
-    gap: 20px;
+    gap: 16px;
     align-items: start;
 }
 
@@ -395,7 +437,58 @@ const downloadBundleNow = async (): Promise<void> => {
 }
 
 .builder-form {
-    margin-top: 24px;
+    margin-top: 18px;
+}
+
+.example-card {
+    margin-bottom: 16px;
+}
+
+.example-head {
+    margin-bottom: 12px;
+}
+
+.example-head h2 {
+    margin-bottom: 6px;
+    font-size: 20px;
+}
+
+.example-head p {
+    color: var(--ink-soft);
+}
+
+.example-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.example-item {
+    border: 1px solid rgba(154, 52, 18, 0.12);
+    background: rgba(255, 253, 247, 0.95);
+    border-radius: 14px;
+    padding: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.example-item:hover {
+    transform: translateY(-1px);
+    border-color: rgba(154, 52, 18, 0.32);
+    box-shadow: 0 10px 24px -18px rgba(68, 37, 8, 0.45);
+}
+
+.example-item strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--ink-strong);
+}
+
+.example-item span {
+    color: var(--ink-soft);
+    line-height: 1.6;
+    font-size: 13px;
 }
 
 .upload-dragger {
@@ -410,7 +503,7 @@ const downloadBundleNow = async (): Promise<void> => {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 18px;
+    margin-bottom: 14px;
 }
 
 .source-file h3 {
@@ -428,12 +521,12 @@ const downloadBundleNow = async (): Promise<void> => {
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+    gap: 12px;
 }
 
 .option-panels {
     display: grid;
-    gap: 16px;
+    gap: 12px;
 }
 
 .option-panels h2 {
@@ -444,14 +537,14 @@ const downloadBundleNow = async (): Promise<void> => {
 .option-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+    gap: 12px;
 }
 
 .actions {
     display: flex;
     justify-content: flex-end;
     gap: 12px;
-    margin-top: 24px;
+    margin-top: 18px;
 }
 
 .result-card {
@@ -471,7 +564,7 @@ const downloadBundleNow = async (): Promise<void> => {
 
 .result-content {
     display: grid;
-    gap: 18px;
+    gap: 14px;
 }
 
 .result-main {
@@ -496,12 +589,12 @@ const downloadBundleNow = async (): Promise<void> => {
 .meta-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
+    gap: 12px;
 }
 
 .file-list {
     display: grid;
-    gap: 10px;
+    gap: 8px;
 }
 
 .file-item {
@@ -519,12 +612,12 @@ const downloadBundleNow = async (): Promise<void> => {
 
 .download-actions {
     display: flex;
-    gap: 12px;
+    gap: 10px;
 }
 
 .preview-table {
     display: grid;
-    gap: 8px;
+    gap: 6px;
 }
 
 .preview-head {
@@ -541,11 +634,11 @@ const downloadBundleNow = async (): Promise<void> => {
 .preview-row {
     display: grid;
     grid-template-columns: 1fr 1.2fr 72px;
-    gap: 10px;
-    padding: 10px 12px;
+    gap: 8px;
+    padding: 8px 10px;
     border-radius: 12px;
     background: rgba(255, 248, 233, 0.72);
-    font-size: 14px;
+    font-size: 13px;
 }
 
 .preview-row-head {
@@ -565,6 +658,7 @@ const downloadBundleNow = async (): Promise<void> => {
 }
 
 @media (max-width: 720px) {
+    .example-grid,
     .form-grid,
     .option-grid,
     .meta-grid {

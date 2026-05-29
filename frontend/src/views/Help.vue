@@ -2,7 +2,7 @@
     <div class="help-page">
         <div class="container help-layout">
             <section class="card intro-card">
-                <p class="eyebrow">Install Guide</p>
+                <p class="eyebrow">详细操作说明</p>
                 <h1>如何把生成结果真正接入 Rime</h1>
                 <p>
                     这个工具生成的是本地可下载的 Rime 词典套件。默认产物包含主词典、目标方案补丁、说明文件与
@@ -17,7 +17,7 @@
                 </article>
 
                 <article class="card">
-                    <h2>2. 下载 ZIP 套件最稳妥</h2>
+                    <h2>2. 优先下载 ZIP 压缩包</h2>
                     <p>ZIP 中固定包含：</p>
                     <ul>
                         <li>`*.dict.yaml` 主词典</li>
@@ -37,13 +37,13 @@
                 </article>
 
                 <article class="card">
-                    <h2>4. 如果已有同名 custom 文件</h2>
+                    <h2>4. 如果已经有同名文件</h2>
                     <p>不要直接覆盖。请把生成的补丁内容合并到现有 `&lt;schema_id&gt;.custom.yaml` 后再重新部署。</p>
                 </article>
             </section>
 
             <section class="card detail-card">
-                <h2>Rime 兼容性说明</h2>
+                <h2>补充说明</h2>
                 <div class="detail-grid">
                     <div>
                         <h3>词典头部</h3>

@@ -3,7 +3,7 @@
         <div class="container">
             <div class="page-head">
                 <div>
-                    <p class="eyebrow">IndexedDB Archive</p>
+                    <p class="eyebrow">浏览器已保存的词库</p>
                     <h1>本地词典历史</h1>
                     <p>这些记录保存在当前浏览器里，可用于重新下载词典与 ZIP 套件。</p>
                 </div>
@@ -208,7 +208,7 @@ onMounted(() => {
 
 <style scoped>
 .history-page {
-    padding: 28px 0 56px;
+    padding: 20px 0 40px;
 }
 
 .page-head {
@@ -216,7 +216,7 @@ onMounted(() => {
     justify-content: space-between;
     gap: 16px;
     align-items: end;
-    margin-bottom: 18px;
+    margin-bottom: 14px;
 }
 
 .eyebrow {
@@ -234,7 +234,7 @@ onMounted(() => {
 }
 
 .controls {
-    margin-bottom: 18px;
+    margin-bottom: 14px;
 }
 
 .empty {
@@ -244,14 +244,14 @@ onMounted(() => {
 .history-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+    gap: 14px;
 }
 
 .history-card-head {
     display: flex;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
 }
 
 .history-card-head h2 {
@@ -266,8 +266,8 @@ onMounted(() => {
 .history-metrics {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-bottom: 18px;
+    gap: 10px;
+    margin-bottom: 14px;
 }
 
 .label {
@@ -281,15 +281,15 @@ onMounted(() => {
 
 .history-file-list {
     display: grid;
-    gap: 8px;
+    gap: 6px;
     color: var(--ink-soft);
-    margin-bottom: 18px;
+    margin-bottom: 14px;
 }
 
 .history-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
 }
 
 .detail-content {

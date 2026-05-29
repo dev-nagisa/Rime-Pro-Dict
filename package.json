@@ -5,13 +5,13 @@
     "private": true,
     "scripts": {
         "dev": "pnpm --filter rime-pro-dict-frontend dev",
-        "dev:frontend": "pnpm --filter frontend dev",
+        "dev:frontend": "pnpm --filter rime-pro-dict-frontend dev",
         "build": "pnpm --filter rime-pro-dict-frontend build",
-        "build:frontend": "pnpm --filter frontend build",
+        "build:frontend": "pnpm --filter rime-pro-dict-frontend build",
         "preview": "pnpm --filter rime-pro-dict-frontend preview",
         "lint": "pnpm --filter rime-pro-dict-frontend lint",
         "type-check": "pnpm --filter rime-pro-dict-frontend type-check",
-        "clean": "rm -rf node_modules frontend/node_modules backend/node_modules frontend/dist backend/dist",
+        "clean": "rm -rf node_modules frontend/node_modules frontend/dist",
         "clean:deps": "pnpm store prune && pnpm clean"
     },
     "keywords": [
