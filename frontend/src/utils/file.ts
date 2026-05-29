@@ -1,11 +1,37 @@
+import { pinyin } from 'pinyin-pro';
+
+// 把中文名称转成无调拼音，作为 Rime 更稳妥的内部文件名。
+const toPinyinSlug = (value: string): string => {
+    return pinyin(value, {
+        toneType: 'none',
+        type: 'array',
+        v: true,
+        nonZh: 'consecutive',
+    })
+        .map(part => part.trim().toLowerCase())
+        .filter(Boolean)
+        .join('_');
+};
+
 // 转换为稳定的安全词典名。
 export const toSafeTableName = (value: string): string => {
-    return value
+    const normalizedValue = value
         .normalize('NFKD')
         .replace(/[\u0300-\u036f]/g, '')
+        .trim();
+
+    const asciiSafeName = normalizedValue
         .replace(/[^a-zA-Z0-9_-]+/g, '_')
         .replace(/^_+|_+$/g, '')
         .toLowerCase();
+
+    if (asciiSafeName) {
+        return asciiSafeName;
+    }
+
+    return toPinyinSlug(normalizedValue)
+        .replace(/[^a-z0-9_-]+/g, '_')
+        .replace(/^_+|_+$/g, '');
 };
 
 // 格式化文件大小。

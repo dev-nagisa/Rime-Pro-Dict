@@ -75,6 +75,24 @@
                         </el-form-item>
                     </div>
 
+                    <div class="card soft-card schema-help-card">
+                        <h2>目标输入方案怎么选</h2>
+                        <p>
+                            这个选项决定工具帮你生成哪个导入补丁文件。大多数人只要按自己电脑系统选择，不需要理解技术名词。
+                        </p>
+                        <ul class="schema-help-list">
+                            <li><strong>Windows 用户：</strong>一般选“小狼毫方案”</li>
+                            <li><strong>macOS 用户：</strong>一般选“鼠须管方案”</li>
+                            <li><strong>已经在用朙月拼音：</strong>选“朙月拼音”</li>
+                            <li><strong>你已经有别人帮你配好的方案名：</strong>选“自定义方案”，再填对方给你的 schema id</li>
+                        </ul>
+                        <p class="schema-help-note">
+                            当前选择：<strong>{{ activeSchemaOption.label }}</strong>
+                            <span v-if="activeSchemaOption.schemaId">（补丁文件会生成成 {{ activeSchemaOption.schemaId }}.custom.yaml）</span>
+                        </p>
+                        <p class="schema-help-note">{{ activeSchemaOption.description }}</p>
+                    </div>
+
                     <el-form-item v-if="generateOptions.schemaPreset === 'custom'" label="自定义 schema id">
                         <el-input
                             v-model="generateOptions.schemaId"
@@ -270,6 +288,10 @@ const generateOptions = ref<GenerateOptions>({
 
 const isExcelFile = computed(() => sourceFile.value?.name.match(/\.(xlsx|xls)$/i));
 const isCsvFile = computed(() => sourceFile.value?.name.match(/\.csv$/i));
+// 展示当前方案说明，帮助用户少做判断。
+const activeSchemaOption = computed(() => {
+    return SCHEMA_PRESETS.find(item => item.preset === generateOptions.value.schemaPreset) ?? SCHEMA_PRESETS[0];
+});
 
 // 切换方案预设时同步默认 schema id。
 const handleSchemaPresetChange = (preset: SchemaPreset): void => {
@@ -298,7 +320,12 @@ const loadExampleSource = async (exampleId: string): Promise<void> => {
     }
 
     try {
-        const response = await fetch(example.path);
+        // 通过站点 base 拼出绝对地址，兼容 GitHub Pages 和本地预览。
+        const exampleUrl = new URL(`${import.meta.env.BASE_URL}${example.assetPath}`, window.location.origin).toString();
+        const response = await fetch(exampleUrl);
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
         const content = await response.text();
         sourceFile.value = new File([content], example.fileName, { type: 'text/plain' });
         result.value = null;
@@ -516,6 +543,28 @@ const downloadBundleNow = async (): Promise<void> => {
 
 .soft-card {
     background: rgba(255, 248, 233, 0.8);
+}
+
+.schema-help-card {
+    margin-bottom: 16px;
+}
+
+.schema-help-card h2 {
+    margin-bottom: 8px;
+    font-size: 20px;
+}
+
+.schema-help-list {
+    margin: 10px 0 0;
+    padding-left: 18px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+}
+
+.schema-help-note {
+    margin-top: 10px;
+    color: var(--ink-soft);
+    line-height: 1.7;
 }
 
 .form-grid {
