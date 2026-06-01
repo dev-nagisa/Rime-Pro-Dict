@@ -196,6 +196,7 @@ body {
 
     .card {
         padding: var(--spacing-md);
+        border-radius: 16px;
     }
 
     .text-xl {
@@ -204,6 +205,17 @@ body {
 
     .text-2xl {
         font-size: var(--font-size-xl);
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 10px;
+    }
+
+    .card {
+        padding: 14px;
+        border-radius: 14px;
     }
 }
 

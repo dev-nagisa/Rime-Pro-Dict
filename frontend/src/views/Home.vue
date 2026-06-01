@@ -77,6 +77,7 @@
                             <a href="https://rime.im/download" target="_blank" rel="noreferrer">Linux：中州韵</a>
                         </div>
                         <p class="guide-note">下载入口已核对为 Rime 官网下载页。</p>
+                        <el-button class="guide-link-button" plain @click="goToHelp">打开 Rime 配置向导</el-button>
                     </article>
 
                     <article class="guide-card card">
@@ -435,6 +436,10 @@ onMounted(() => {
     font-size: 13px;
 }
 
+.guide-link-button {
+    margin-top: 14px;
+}
+
 .history-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -490,9 +495,130 @@ onMounted(() => {
 }
 
 @media (max-width: 640px) {
+    .home-page {
+        padding-bottom: 24px;
+    }
+
+    .hero {
+        padding: 18px 0 12px;
+    }
+
+    .hero-copy {
+        padding: 0;
+    }
+
+    .hero-copy h1 {
+        font-size: 28px;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+    }
+
+    .lead {
+        font-size: 15px;
+        line-height: 1.75;
+    }
+
     .hero-actions,
     .history-actions {
         flex-direction: column;
+    }
+
+    .hero-actions :deep(.el-button),
+    .history-actions :deep(.el-button),
+    .guide-link-button {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .hero-points {
+        gap: 8px;
+        font-size: 14px;
+    }
+
+    .panel-header {
+        flex-direction: column;
+        align-items: start;
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+
+    .pipeline-item {
+        grid-template-columns: 44px 1fr;
+        gap: 12px;
+    }
+
+    .hero-panel::after {
+        width: 120px;
+        height: 120px;
+        inset: auto -24px -42px auto;
+    }
+
+    .step {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        font-size: 13px;
+    }
+
+    .pipeline-item h3,
+    .guide-card h3 {
+        font-size: 18px;
+    }
+
+    .quick-guide,
+    .history-preview {
+        padding: 8px 0 14px;
+    }
+
+    .section-head h2 {
+        font-size: 24px;
+    }
+
+    .guide-grid,
+    .history-grid {
+        gap: 12px;
+    }
+
+    .platform-list a {
+        width: 100%;
+    }
+
+    .history-card-head {
+        flex-direction: column;
+        align-items: start;
+        margin-bottom: 12px;
+    }
+
+    .history-stats {
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 14px;
+    }
+}
+
+@media (max-width: 420px) {
+    .hero-copy h1 {
+        font-size: 24px;
+    }
+
+    .lead,
+    .guide-card p,
+    .guide-card li,
+    .pipeline-item p {
+        font-size: 14px;
+    }
+
+    .section-head h2 {
+        font-size: 22px;
+    }
+
+    .pipeline-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .pipeline-item > div {
+        min-width: 0;
     }
 }
 </style>

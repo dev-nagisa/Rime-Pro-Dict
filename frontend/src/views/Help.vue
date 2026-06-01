@@ -10,6 +10,8 @@
                 </p>
             </section>
 
+            <RimeSetupGuide />
+
             <section class="help-grid">
                 <article class="card">
                     <h2>1. 先在生成页选对目标方案</h2>
@@ -34,6 +36,7 @@
                         <li>Windows 小狼毫：`%APPDATA%\\Rime\\`</li>
                         <li>Linux：`~/.local/share/fcitx5/rime/` 或 `~/.config/ibus/rime/`</li>
                     </ul>
+                    <p>复制完成后，不会自动生效。你还需要重新部署一次 Rime。</p>
                 </article>
 
                 <article class="card">
@@ -61,6 +64,10 @@
                         <h3>静态部署</h3>
                         <p>前端使用 hash 路由并支持 `base` 配置，可直接发布到 GitHub Pages 或腾讯云 EdgeOne Pages。</p>
                     </div>
+                    <div>
+                        <h3>重新部署提醒</h3>
+                        <p>第一次配置完成后要重新部署。以后每次你改 `custom.yaml`、新增词典或替换词库文件，也都要重新部署一次，Rime 才会重新编译并加载新内容。</p>
+                    </div>
                 </div>
             </section>
         </div>
@@ -68,7 +75,7 @@
 </template>
 
 <script setup lang="ts">
-// 静态帮助页无需额外逻辑。
+import RimeSetupGuide from '@/components/RimeSetupGuide.vue';
 </script>
 
 <style scoped>
@@ -129,9 +136,55 @@
 }
 
 @media (max-width: 860px) {
+    .help-page {
+        padding: 22px 0 40px;
+    }
+
     .help-grid,
     .detail-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .help-layout {
+        gap: 14px;
+    }
+
+    .intro-card h1 {
+        font-size: 28px;
+        line-height: 1.25;
+    }
+
+    .help-grid {
+        gap: 12px;
+    }
+
+    .help-grid h2,
+    .detail-card h2 {
+        font-size: 22px;
+    }
+
+    .help-grid p,
+    .help-grid li,
+    .detail-card p {
+        font-size: 14px;
+        line-height: 1.75;
+    }
+}
+
+@media (max-width: 420px) {
+    .intro-card h1 {
+        font-size: 24px;
+    }
+
+    .help-grid h2,
+    .detail-card h2 {
+        font-size: 20px;
+    }
+
+    .detail-grid {
+        gap: 14px;
     }
 }
 </style>

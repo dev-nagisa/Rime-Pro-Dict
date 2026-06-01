@@ -1,6 +1,6 @@
 {
     "name": "rime-pro-dict-frontend",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "type": "module",
     "description": "Frontend for Rime Pro Dict",
     "scripts": {

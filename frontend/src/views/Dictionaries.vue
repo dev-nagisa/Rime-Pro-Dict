@@ -247,20 +247,31 @@ onMounted(() => {
     gap: 14px;
 }
 
+.history-grid > * {
+    min-width: 0;
+}
+
+.history-card {
+    min-width: 0;
+}
+
 .history-card-head {
     display: flex;
     justify-content: space-between;
     gap: 12px;
     margin-bottom: 12px;
+    min-width: 0;
 }
 
 .history-card-head h2 {
     font-size: 22px;
     margin-bottom: 4px;
+    overflow-wrap: anywhere;
 }
 
 .history-card-head p {
     color: var(--ink-soft);
+    overflow-wrap: anywhere;
 }
 
 .history-metrics {
@@ -268,6 +279,7 @@ onMounted(() => {
     grid-template-columns: repeat(4, 1fr);
     gap: 10px;
     margin-bottom: 14px;
+    min-width: 0;
 }
 
 .label {
@@ -284,6 +296,8 @@ onMounted(() => {
     gap: 6px;
     color: var(--ink-soft);
     margin-bottom: 14px;
+    overflow-wrap: anywhere;
+    min-width: 0;
 }
 
 .history-actions {
@@ -312,6 +326,63 @@ onMounted(() => {
     .page-head {
         flex-direction: column;
         align-items: start;
+    }
+
+    .history-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .history-card-head {
+        flex-direction: column;
+        align-items: start;
+    }
+
+    .history-card-head :deep(.el-tag) {
+        max-width: 100%;
+    }
+
+    .history-card-head > div {
+        min-width: 0;
+    }
+
+    .history-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .history-actions :deep(.el-button) {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 420px) {
+    .history-page {
+        padding: 16px 0 28px;
+    }
+
+    .page-head h1 {
+        font-size: 28px;
+        line-height: 1.2;
+    }
+
+    .page-head p:last-child,
+    .history-card-head p,
+    .history-file-list {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .history-card-head h2 {
+        font-size: 18px;
+    }
+
+    .history-card {
+        padding: 14px;
+    }
+
+    .history-actions {
+        grid-template-columns: 1fr;
     }
 }
 </style>
